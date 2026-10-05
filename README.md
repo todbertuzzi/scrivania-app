@@ -37,6 +37,8 @@ Non cambiare l'ID di un mazzo già usato: l'ID viene salvato nella sessione e re
 
 ## Regole di sessione
 
+- Creazione e gestione delle proprie sessioni richiedono un piano Professional o Gold attivo; gli amministratori sono abilitati. Welcome e utenti senza piano non possono usare proprie sessioni, comprese quelle create in passato. Gli invitati possono partecipare tramite invito valido anche senza abbonamento a pagamento.
+
 - Il mazzo viene scelto dal creatore quando prepara l'invito.
 - La sessione salva `impostazioni.mazzoId`; dopo la creazione il mazzo non può essere cambiato.
 - Il creatore e gli editor invitati possono vedere il mazzo della sessione, aggiungere carte e manipolarle. Gli editor possono anche rimuovere carte; la gestione dei partecipanti resta riservata al creatore. Il passaggio a viewer nasconde il mazzo e disabilita le modifiche anche durante la sessione.
