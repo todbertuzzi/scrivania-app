@@ -1,3 +1,4 @@
+import { iptT } from '../utils/i18n';
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -33,7 +34,7 @@ const CardControls = ({
             onMouseDown={(e) => e.stopPropagation()}
             onPointerDown={(e) => e.stopPropagation()}
             className={CONTROL_BUTTON_CLASS}
-            aria-label="Rimuovi carta"
+            aria-label={iptT("Rimuovi carta")}
           >
             <FontAwesomeIcon icon={faXmark} className="text-red-500" />
           </button>
@@ -50,7 +51,7 @@ const CardControls = ({
             style={{ cursor: "grab" }}
             onPointerDown={(e) => e.stopPropagation()}
             className={CONTROL_BUTTON_CLASS}
-            aria-label="Ruota carta"
+            aria-label={iptT("Ruota carta")}
           >
             <FontAwesomeIcon icon={faRotate} className="text-blue-500" />
           </button>
@@ -67,7 +68,7 @@ const CardControls = ({
             style={{ cursor: "ns-resize" }}
             onPointerDown={(e) => e.stopPropagation()}
             className={CONTROL_BUTTON_CLASS}
-            aria-label="Ridimensiona carta"
+            aria-label={iptT("Ridimensiona carta")}
           >
             <FontAwesomeIcon icon={faUpRightAndDownLeftFromCenter} className="scrivania-scale-icon" />
           </button>
@@ -85,7 +86,7 @@ const CardControls = ({
             }}
             onPointerDown={(e) => e.stopPropagation()}
             className={CONTROL_BUTTON_CLASS}
-            aria-label="Gira carta"
+            aria-label={iptT("Gira carta")}
           >
             <FontAwesomeIcon
               icon={faToggleOn}

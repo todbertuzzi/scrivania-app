@@ -1,3 +1,4 @@
+import { iptT } from '../utils/i18n';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { LuUsers, LuPanelRightClose, LuShieldCheck, LuEye, LuPencil } from 'react-icons/lu';
 import { pusherService } from '../services/pusher';
@@ -41,7 +42,7 @@ const SidebarUtenti = ({ sessionId, permissions, role, onClose, closeButtonRef }
       });
       setRolesByUserId(map);
     } catch (e) {
-      setRolesError(e?.message || 'Errore caricamento ruoli');
+      setRolesError(e?.message || iptT("Errore caricamento ruoli"));
     } finally {
       setIsLoadingRoles(false);
     }
@@ -72,7 +73,7 @@ const SidebarUtenti = ({ sessionId, permissions, role, onClose, closeButtonRef }
     if (!sessionId) return;
     const uid = String(userId);
 
-    const ok = window.confirm('Revocare l\'accesso a questo utente?');
+    const ok = window.confirm(iptT("Revocare l'accesso a questo utente?"));
     if (!ok) return;
 
     setRolesByUserId((prev) => ({ ...prev, [uid]: 'removed' }));
@@ -106,7 +107,7 @@ const SidebarUtenti = ({ sessionId, permissions, role, onClose, closeButtonRef }
         m.each((member) => {
           next[String(member.id)] = {
             id: String(member.id),
-            name: member?.info?.name || member?.info?.display_name || `User ${member.id}`,
+            name: member?.info?.name || member?.info?.display_name || iptT('Utente {id}', { id: member.id }),
             avatar_url: member?.info?.avatar_url || null,
           };
         });
@@ -133,7 +134,7 @@ const SidebarUtenti = ({ sessionId, permissions, role, onClose, closeButtonRef }
         ...prev,
         [String(member.id)]: {
           id: String(member.id),
-          name: member?.info?.name || member?.info?.display_name || `User ${member.id}`,
+          name: member?.info?.name || member?.info?.display_name || iptT('Utente {id}', { id: member.id }),
           avatar_url: member?.info?.avatar_url || null,
         },
       }));
@@ -181,10 +182,10 @@ const SidebarUtenti = ({ sessionId, permissions, role, onClose, closeButtonRef }
       <header className="scrivania-members-header">
         <span className="scrivania-members-symbol" aria-hidden="true"><LuUsers size={20} /></span>
         <div className="scrivania-members-heading">
-          <h2 id="scrivania-members-title">Partecipanti</h2>
+          <h2 id="scrivania-members-title">{iptT("Partecipanti")}</h2>
           <p className="scrivania-members-presence" role="status">
             <span className={`scrivania-presence-dot ${isConnected ? 'is-connected' : ''}`} aria-hidden="true" />
-            {isConnected ? `${members.length} ${members.length === 1 ? 'persona online' : 'persone online'}` : 'Connessione non attiva'}
+            {isConnected ? iptT("Persone online: {count}", { count: members.length }) : iptT("Connessione non attiva")}
           </p>
         </div>
         <button
@@ -192,10 +193,10 @@ const SidebarUtenti = ({ sessionId, permissions, role, onClose, closeButtonRef }
           type="button"
           className="scrivania-sidebar-close"
           onClick={onClose}
-          aria-label="Chiudi pannello partecipanti"
+          aria-label={iptT("Chiudi pannello partecipanti")}
           aria-controls="scrivania-members-panel"
           aria-expanded="true"
-          title="Chiudi partecipanti"
+          title={iptT("Chiudi partecipanti")}
         >
           <LuPanelRightClose size={18} />
         </button>
@@ -203,18 +204,18 @@ const SidebarUtenti = ({ sessionId, permissions, role, onClose, closeButtonRef }
 
       <div className="scrivania-members-body">
         {canManageMembers && (
-          <p className="scrivania-members-hint">Scegli chi può modificare la scrivania.</p>
+          <p className="scrivania-members-hint">{iptT("Scegli chi può modificare la scrivania.")}</p>
         )}
-        {canManageMembers && isLoadingRoles && <p className="scrivania-members-hint" role="status">Caricamento permessi…</p>}
+        {canManageMembers && isLoadingRoles && <p className="scrivania-members-hint" role="status">{iptT("Caricamento permessi…")}</p>}
         {canManageMembers && rolesError && (
-          <p className="scrivania-members-error" role="alert">Impossibile aggiornare i permessi. Riprova tra poco.</p>
+          <p className="scrivania-members-error" role="alert">{iptT("Impossibile aggiornare i permessi. Riprova tra poco.")}</p>
         )}
 
         {members.length === 0 && (
           <div className="scrivania-members-empty">
             <LuUsers size={28} aria-hidden="true" />
-            <p>{isConnected ? 'In attesa dei partecipanti' : 'Elenco partecipanti non disponibile'}</p>
-            <span>{isConnected ? 'Le persone collegate compariranno qui.' : 'L’elenco si aggiornerà quando la connessione sarà disponibile.'}</span>
+            <p>{isConnected ? iptT("In attesa dei partecipanti") : iptT("Elenco partecipanti non disponibile")}</p>
+            <span>{isConnected ? iptT("Le persone collegate compariranno qui.") : iptT('L’elenco si aggiornerà quando la connessione sarà disponibile.')}</span>
           </div>
         )}
 
@@ -226,18 +227,18 @@ const SidebarUtenti = ({ sessionId, permissions, role, onClose, closeButtonRef }
             const isEditor = currentRole === 'editor';
             const isRemoved = currentRole === 'removed' || currentRole === 'revoked';
             const initials = (utente.name || '?').trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
-            const roleLabel = isRemoved ? 'Accesso revocato' : isAdmin ? 'Proprietario' : isEditor ? 'Editor' : currentRole === 'viewer' ? 'Osservatore' : 'Partecipante';
+            const roleLabel = isRemoved ? iptT("Accesso revocato") : isAdmin ? iptT("Proprietario") : isEditor ? iptT("Editor") : currentRole === 'viewer' ? iptT("Osservatore") : iptT("Partecipante");
             const RoleIcon = isAdmin ? LuShieldCheck : isEditor ? LuPencil : LuEye;
             return (
               <li key={utente.id} className={`scrivania-member ${isRemoved ? 'is-revoked' : ''}`}>
                 <div className="scrivania-member-info">
                   <span className="scrivania-member-avatar" aria-hidden="true">
-                    {utente.avatar_url ? <img src={utente.avatar_url} alt="" /> : initials}
+                    {utente.avatar_url ? <img src={utente.avatar_url} alt={""} /> : initials}
                   </span>
                   <div className="scrivania-member-details">
                     <div className="scrivania-member-name" title={utente.name}>
                       <span>{utente.name}</span>
-                      {isMe && <span className="scrivania-member-self">Tu</span>}
+                      {isMe && <span className="scrivania-member-self">{iptT("Tu")}</span>}
                     </div>
                     <span className={`scrivania-member-role ${isEditor || isAdmin ? 'can-edit' : ''}`}>
                       <RoleIcon size={12} aria-hidden="true" />{roleLabel}
@@ -251,19 +252,19 @@ const SidebarUtenti = ({ sessionId, permissions, role, onClose, closeButtonRef }
                       type="button"
                       className={`scrivania-member-permission ${isEditor ? 'is-editor' : ''}`}
                       aria-pressed={isEditor}
-                      aria-label={`${isEditor ? 'Togli' : 'Consenti'} modifica scrivania ${isEditor ? 'a' : 'per'} ${utente.name}`}
-                      title={isEditor ? 'Può aggiungere, modificare e rimuovere carte' : 'Può solo osservare la scrivania'}
+                      aria-label={isEditor ? iptT('Togli modifica scrivania a {name}', { name: utente.name }) : iptT('Consenti modifica scrivania a {name}', { name: utente.name })}
+                      title={isEditor ? iptT("Può aggiungere, modificare e rimuovere carte") : iptT("Può solo osservare la scrivania")}
                       onClick={() => setMemberRole(utente.id, isEditor ? 'viewer' : 'editor')}
                     >
                       <LuPencil size={13} aria-hidden="true" />
-                      {isEditor ? 'Modifica attiva' : 'Consenti modifica'}
+                      {isEditor ? iptT("Modifica attiva") : iptT("Consenti modifica")}
                     </button>
                     <button
                       type="button"
                       className="scrivania-member-revoke"
-                      aria-label={`Revoca accesso a ${utente.name}`}
+                      aria-label={iptT('Revoca accesso a {name}', { name: utente.name })}
                       onClick={() => revokeMember(utente.id)}
-                    >Revoca</button>
+                    >{iptT("Revoca")}</button>
                   </div>
                 )}
               </li>
@@ -271,7 +272,7 @@ const SidebarUtenti = ({ sessionId, permissions, role, onClose, closeButtonRef }
           })}
         </ul>
       </div>
-      <footer className="scrivania-members-footer">Uno spazio condiviso, in tempo reale.</footer>
+      <footer className="scrivania-members-footer">{iptT("Uno spazio condiviso, in tempo reale.")}</footer>
     </section>
   );
 };

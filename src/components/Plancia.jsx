@@ -1,3 +1,4 @@
+import { iptT } from '../utils/i18n';
 import React, { useState, useRef, useEffect } from "react";
 import { getDeckFrontImage } from "../data/decks";
 import CartaDraggable from "./CartaDraggable";
@@ -167,7 +168,7 @@ const Plancia = ({
               };
               planciaNav.handleZoom(fakeEvent, areaRef);
             }}
-            aria-label="Zoom in"
+            aria-label={iptT("Zoom in")}
           >
             +
           </button>
@@ -190,7 +191,7 @@ const Plancia = ({
               };
               planciaNav.handleZoom(fakeEvent, areaRef);
             }}
-            aria-label="Zoom out"
+            aria-label={iptT("Zoom out")}
           >
             -
           </button>
@@ -200,7 +201,7 @@ const Plancia = ({
               type="button"
               className="ml-1 h-7 px-2 text-white flex items-center bg-gray-800 justify-center rounded-full border border-gray-300 text-gray-700 text-xs hover:bg-gray-100 hover:text-black"
               onClick={onCycleBackground}
-              aria-label="Cambia sfondo"
+              aria-label={iptT("Cambia sfondo")}
             >
               <TbBackground size={28}/>
             </button>
@@ -211,7 +212,7 @@ const Plancia = ({
               type="button"
               className="ml-1 h-7 px-2 text-white flex items-center bg-gray-800 justify-center rounded-full border border-gray-300 text-gray-700 text-xs hover:bg-gray-100 hover:text-black"
               onClick={onToggleCardsTray}
-              aria-label={isCardsTrayOpen ? 'Nascondi barra carte' : 'Mostra barra carte'}
+              aria-label={isCardsTrayOpen ? iptT("Nascondi barra carte") : iptT("Mostra barra carte")}
             >
               <PiCardsThreeLight size={28}/>
             </button>

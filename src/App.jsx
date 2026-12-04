@@ -1,3 +1,4 @@
+import { iptT } from './utils/i18n';
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { LuUsers } from "react-icons/lu";
 import Plancia from "./components/Plancia";
@@ -208,7 +209,7 @@ const App = () => {
   if (!isInitialized) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <div className="text-lg">Caricamento sessione...</div>
+        <div className="text-lg">{iptT("Caricamento sessione...")}</div>
       </div>
     );
   }
@@ -217,14 +218,12 @@ const App = () => {
     return (
       <div className="flex items-center justify-center h-screen p-6">
         <div className="max-w-xl w-full bg-white rounded-lg shadow p-6">
-          <div className="text-lg font-semibold mb-2">Errore avvio scrivania</div>
+          <div className="text-lg font-semibold mb-2">{iptT("Errore avvio scrivania")}</div>
           <div className="text-sm text-gray-700 whitespace-pre-wrap mb-4">{String(initError)}</div>
           <button
             className="px-3 py-2 rounded bg-gray-900 text-white text-sm"
             onClick={() => window.location.reload()}
-          >
-            Ricarica
-          </button>
+          >{iptT("Ricarica")}</button>
         </div>
       </div>
     );
@@ -248,16 +247,12 @@ const App = () => {
         {accessRevoked && (
           <div className="absolute inset-0 z-[100] bg-black/50 flex items-center justify-center p-6">
             <div className="bg-white rounded-lg shadow-xl p-6 max-w-md w-full">
-              <div className="text-lg font-semibold mb-2">Accesso revocato</div>
-              <div className="text-sm text-gray-600 mb-4">
-                Il proprietario della sessione ha revocato i tuoi permessi. Ricarica la pagina o contatta l’admin.
-              </div>
+              <div className="text-lg font-semibold mb-2">{iptT("Accesso revocato")}</div>
+              <div className="text-sm text-gray-600 mb-4">{iptT("Il proprietario della sessione ha revocato i tuoi permessi. Ricarica la pagina o contatta l’admin.")}</div>
               <button
                 className="px-3 py-2 rounded bg-gray-900 text-white text-sm"
                 onClick={() => window.location.reload()}
-              >
-                Ricarica
-              </button>
+              >{iptT("Ricarica")}</button>
             </div>
           </div>
         )}
@@ -269,7 +264,7 @@ const App = () => {
               role === "admin" ? "text-green-600" : role === "editor" ? "text-blue-600" : "text-gray-600"
             }`}
           >
-            {role === "admin" ? "Admin" : role === "editor" ? "Editor" : "Viewer"}
+            {role === "admin" ? iptT("Admin") : role === "editor" ? iptT("Editor") : iptT("Viewer")}
           </span>
         </div>
 
@@ -301,8 +296,7 @@ const App = () => {
             {permissions.canSpawn && isCardsTrayOpen && (
               <div className="barraCarte">
                 <div className="barraCarte-tray absolute z-10 bg-white-80 rounded-[32px] shadow border border-gray-200 px-4 py-3">
-                  <div className="mb-2 text-xs font-semibold uppercase tracking-[0.08em] text-gray-600">
-                    Mazzo: {activeDeck.label} · {activeDeck.description}
+                  <div className="mb-2 text-xs font-semibold uppercase tracking-[0.08em] text-gray-600">{iptT("Mazzo:")}{" "}{activeDeck.label} · {activeDeck.description}
                   </div>
                   <BarraCarte deckId={activeDeck.id} onAggiungiCarta={aggiungiCarta} />
                 </div>
@@ -317,21 +311,20 @@ const App = () => {
             type="button"
             className="scrivania-sidebar-open"
             onClick={openSidebar}
-            aria-label="Apri pannello partecipanti"
+            aria-label={iptT("Apri pannello partecipanti")}
             aria-controls="scrivania-members-panel"
             aria-expanded="false"
           >
-            <LuUsers size={18} aria-hidden="true" /> Partecipanti
-          </button>
+            <LuUsers size={18} aria-hidden="true" />{iptT("Partecipanti")}</button>
         )}
         <aside
           id="scrivania-members-panel"
           className={`scrivania-sidebar ${isSidebarOpen ? 'is-open' : ''}`}
-          aria-label="Partecipanti alla scrivania"
+          aria-label={iptT("Partecipanti alla scrivania")}
           aria-hidden={!isSidebarOpen}
           inert={!isSidebarOpen}
           onKeyDown={(event) => {
-            if (event.key === 'Escape') {
+            if (event.key === "Escape") {
               event.stopPropagation();
               closeSidebar();
             }

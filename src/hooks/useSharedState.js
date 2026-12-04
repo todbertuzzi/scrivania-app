@@ -1,3 +1,4 @@
+import { iptT } from '../utils/i18n';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { pusherService } from '../services/pusher';
 import { DEFAULT_DECK_ID, isValidDeckId, normalizeDeckId } from '../data/decks';
@@ -142,7 +143,7 @@ export const useSharedState = () => {
 
     if (!response.ok) {
       const text = await response.text();
-      throw new Error(`Errore get-session (${response.status}): ${text}`);
+      throw new Error(iptT('Errore nel caricamento della sessione ({status}): {message}', { status: response.status, message: text }));
     }
 
     return response.json();
@@ -358,7 +359,7 @@ export const useSharedState = () => {
         setIsInitialized(true);
       } catch (e) {
         console.error('Init scrivania fallita:', e);
-        setInitError(e?.message || 'Errore inizializzazione');
+        setInitError(e?.message || iptT("Errore inizializzazione"));
         setIsInitialized(true);
       }
     };

@@ -1,3 +1,4 @@
+import { iptT } from '../utils/i18n';
 import React, { useEffect, useMemo, useRef } from "react";
 import { useDraggable } from "@dnd-kit/core";
 import { CSS } from "@dnd-kit/utilities";
@@ -194,13 +195,13 @@ const CartaDraggable = ({
           {carta.isFront ? (
             <img
               src={carta.frontImg || getCardFrontImage()}
-              alt="Fronte carta"
+              alt={iptT("Fronte carta")}
               className={`w-full h-full rounded pointer-events-none ${mediaFitClass}`}
             />
           ) : (
             <img
               src={carta.retro || carta.img}
-              alt="Retro carta"
+              alt={iptT("Retro carta")}
               className={`w-full h-full rounded pointer-events-none ${mediaFitClass}`}
             />
           )}
